@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI-First OIPP Guide · Институт ОИПП</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+    :root {
+      --g1: #6366F1;
+      --g2: #8B5CF6;
+      --g3: #EC4899;
+      --dark: #111827;
+      --gray: #6B7280;
+      --border: #E5E7EB;
+      --white: #FFFFFF;
+      --bg: #F5F3FF;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+      background: #F0EFFE;
+      color: var(--dark);
+      line-height: 1.6;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    /* ── ОБЁРТКА КОНТЕНТА ── */
+    .content { background: var(--white); }
+
+    /* ── ОБЛОЖКА ── */
+    .cover {
+      background: linear-gradient(160deg, #0D0B20 0%, #1E1650 50%, #120D2A 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 32px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(99,102,241,0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 70%, rgba(236,72,153,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(139,92,246,0.15) 0%, transparent 70%);
+    }
+    .cover-inner { position: relative; z-index: 1; }
+
+    .logo-wrap {
+      width: 88px; height: 88px;
+      background: white;
+      border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+    }
+    .logo-wrap img { width: 60px; height: auto; }
+
+    .cover-fest-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--g1), var(--g3));
+      color: white;
+      font-size: 10px; font-weight: 800;
+      letter-spacing: 3px; text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-size: 40px; font-weight: 900;
+      color: white; line-height: 1.1;
+      letter-spacing: -1px; margin-bottom: 6px;
+    }
+    .cover-title-accent {
+      background: linear-gradient(135deg, #A78BFA, #F472B6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cover-sub {
+      font-size: 16px; color: rgba(255,255,255,0.55);
+      font-weight: 400; margin-bottom: 4px; line-height: 1.5;
+    }
+    .cover-org { font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 2px; text-transform: uppercase; }
+
+    .cover-line {
+      width: 40px; height: 2px;
+      background: linear-gradient(90deg, var(--g1), var(--g3));
+      border-radius: 2px; margin: 24px auto;
+    }
+
+    .cover-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .cover-chip {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.7);
+      font-size: 12px; padding: 5px 13px;
+      border-radius: 100px;
+      backdrop-filter: blur(8px);
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.25); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .scroll-arrow {
+      width: 20px; height: 20px;
+      border-right: 2px solid rgba(255,255,255,0.25);
+      border-bottom: 2px solid rgba(255,255,255,0.25);
+      transform: rotate(45deg);
+      animation: bounce 1.8s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(5px); }
+    }
+
+    /* ── СОДЕРЖАНИЕ ── */
+    .toc { background: linear-gradient(135deg, #4F46E5, #7C3AED); padding: 36px 24px; }
+    .toc-head { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 18px; }
+    .toc-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-decoration: none; color: inherit;
+    }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-n {
+      width: 30px; height: 30px;
+      background: rgba(255,255,255,0.12); border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: white; flex-shrink: 0;
+    }
+    .toc-label { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.88); flex: 1; }
+    .toc-arr { color: rgba(255,255,255,0.3); font-size: 18px; }
+
+    /* ── ЗАГОЛОВОК РАЗДЕЛА ── */
+    .sec-head { padding: 40px 24px 24px; }
+    .sec-num {
+      font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--g1), var(--g3));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 8px;
+    }
+    .sec-title { font-size: 26px; font-weight: 900; color: var(--dark); line-height: 1.2; letter-spacing: -0.3px; }
+    .sec-desc { margin-top: 10px; font-size: 15px; color: var(--gray); line-height: 1.65; }
+
+    /* ── РАЗДЕЛИТЕЛЬ ── */
+    .divider { height: 8px; background: #F0EFFE; }
+
+    /* ── КАРТОЧКА ИНСТРУМЕНТА ── */
+    .tool-card {
+      margin: 0 20px 16px;
+      background: white; border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .tool-head { padding: 20px 20px 14px; display: flex; align-items: center; gap: 14px; }
+    .tool-ic {
+      width: 50px; height: 50px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0;
+    }
+    .tool-name { font-size: 18px; font-weight: 800; color: var(--dark); }
+    .tool-sub { font-size: 12px; color: var(--gray); margin-top: 2px; }
+    .tool-body { padding: 0 20px 20px; }
+    .tool-desc { font-size: 14px; color: #374151; line-height: 1.65; margin-bottom: 14px; }
+
+    .feat-list { list-style: none; }
+    .feat-list li {
+      font-size: 14px; color: #374151;
+      padding: 7px 0 7px 20px; position: relative;
+      border-bottom: 1px solid #F3F4F6; line-height: 1.5;
+    }
+    .feat-list li:last-child { border-bottom: none; }
+    .feat-list li::before {
+      content: '→'; position: absolute; left: 0;
+      background: linear-gradient(135deg, var(--g1), var(--g3));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; font-weight: 700;
+    }
+
+    /* ── ВАЖНЫЙ БЛОК ── */
+    .note {
+      margin-top: 12px; background: #F0EDFF;
+      border-left: 3px solid var(--g1);
+      padding: 10px 12px; border-radius: 0 10px 10px 0;
+      font-size: 13px; color: #3D2B8F; line-height: 1.55;
+    }
+
+    /* ── ТАБЛИЦА ── */
+    .table { margin: 0 20px 20px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    .table-row { display: grid; grid-template-columns: 1fr 1fr; }
+    .table-hdr { background: linear-gradient(135deg, var(--g1), var(--g2)); }
+    .table-cell {
+      padding: 12px 14px; font-size: 13px; color: var(--dark);
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .table-cell:last-child { border-right: none; }
+    .table-hdr .table-cell { color: white; font-weight: 700; border-color: rgba(255,255,255,0.2); }
+    .table-row:last-child .table-cell { border-bottom: none; }
+    .table-row:nth-child(even) .table-cell { background: #FAFAFA; }
+
+    /* ── ШАГИ ── */
+    .steps { padding: 0 20px 32px; }
+    .step { display: flex; gap: 16px; margin-bottom: 24px; position: relative; }
+    .step:not(:last-child)::after {
+      content: ''; position: absolute;
+      left: 19px; top: 44px;
+      width: 2px; height: calc(100% - 8px);
+      background: linear-gradient(to bottom, rgba(139,92,246,0.4), transparent);
+    }
+    .step-n {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--g1), var(--g2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 900; color: white; flex-shrink: 0;
+    }
+    .step-c { flex: 1; padding-top: 4px; }
+    .step-title { font-size: 17px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+    .step-body { font-size: 14px; color: #374151; line-height: 1.65; }
+
+    /* ── КОД/КОМАНДА ── */
+    .cmd {
+      background: #1A1033; border-radius: 12px;
+      padding: 14px 16px; margin-top: 10px;
+    }
+    .cmd-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.35); margin-bottom: 8px; }
+    .cmd-txt { font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace; font-size: 13px; color: #C4B5FD; line-height: 1.65; }
+
+    /* ── ПАЙПЛАЙН ── */
+    .pipeline { padding: 0 20px 8px; }
+    .pipe-step {
+      background: white; border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .pipe-step + .pipe-step { margin-top: 6px; }
+    .pipe-ic { font-size: 22px; margin-bottom: 5px; }
+    .pipe-t { font-size: 15px; font-weight: 800; color: var(--dark); }
+    .pipe-d { font-size: 13px; color: var(--gray); margin-top: 3px; line-height: 1.5; }
+    .pipe-arr { text-align: center; color: var(--g2); font-size: 20px; padding: 4px 0; }
+
+    /* ── ПРЕДУПРЕЖДЕНИЕ ── */
+    .warn {
+      margin: 0 20px 20px;
+      background: #FFF7ED; border: 1px solid #FED7AA;
+      border-radius: 16px; padding: 16px 18px;
+    }
+    .warn-t { font-size: 14px; font-weight: 800; color: #C2410C; margin-bottom: 6px; }
+    .warn-b { font-size: 14px; color: #7C2D12; line-height: 1.6; }
+
+    /* ── INFO ── */
+    .info {
+      margin: 0 20px 20px;
+      background: linear-gradient(135deg, #EDE9FE, #FDF2F8);
+      border-radius: 16px; padding: 16px 18px;
+    }
+    .info-t { font-size: 14px; font-weight: 800; color: var(--g1); margin-bottom: 6px; }
+    .info-b { font-size: 14px; color: #374151; line-height: 1.6; }
+
+    /* ── ЗАДАЧИ ── */
+    .task-cat { margin: 0 20px 16px; }
+    .task-cat-t {
+      font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gray); margin-bottom: 10px; padding-left: 2px;
+    }
+    .task-list { background: white; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .task-item {
+      padding: 12px 16px; border-bottom: 1px solid #F3F4F6;
+      font-size: 14px; color: #374151;
+      display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-em { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── ТЕГИ ── */
+    .tags { padding: 0 20px 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      display: inline-block; padding: 4px 12px;
+      border-radius: 100px; font-size: 12px; font-weight: 700;
+    }
+    .tag-v { background: #EDE9FE; color: #6D28D9; }
+    .tag-b { background: #DBEAFE; color: #1D4ED8; }
+    .tag-g { background: #D1FAE5; color: #065F46; }
+    .tag-o { background: #FEF3C7; color: #92400E; }
+    .tag-p { background: #FCE7F3; color: #9D174D; }
+
+    /* ── КАРТОЧКИ БОТОВ ── */
+    .bot-card {
+      margin: 0 20px 14px;
+      background: white; border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+    }
+    .bot-head { padding: 18px 20px 12px; display: flex; align-items: flex-start; gap: 14px; }
+    .bot-ic {
+      width: 46px; height: 46px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .bot-name { font-size: 17px; font-weight: 800; color: var(--dark); }
+    .bot-sub { font-size: 12px; color: var(--gray); margin-top: 2px; }
+    .bot-body { padding: 0 20px 16px; }
+    .bot-feat {
+      font-size: 14px; color: #374151;
+      padding: 7px 0 7px 20px; position: relative;
+      border-bottom: 1px solid #F3F4F6; line-height: 1.5;
+    }
+    .bot-feat:last-child { border-bottom: none; }
+    .bot-feat::before { content: '✓'; position: absolute; left: 0; color: #10B981; font-weight: 800; }
+
+    /* ── ПРИНЦИПЫ (тёмная секция) ── */
+    .principles {
+      background: linear-gradient(160deg, #0D0B20 0%, #1E1650 100%);
+      padding: 44px 24px 48px;
+    }
+    .pr-sec-num { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
+    .pr-title { font-size: 26px; font-weight: 900; color: white; line-height: 1.2; margin-bottom: 6px; }
+    .pr-desc { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 36px; line-height: 1.5; }
+
+    .pr-item { margin-bottom: 28px; }
+    .pr-item:last-child { margin-bottom: 0; }
+    .pr-n {
+      font-size: 44px; font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, #A78BFA, #F472B6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 4px;
+    }
+    .pr-t { font-size: 17px; font-weight: 700; color: white; line-height: 1.4; }
+    .pr-s { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 4px; line-height: 1.55; }
+
+    /* ── ФУТЕР ── */
+    .footer { background: #0D0B20; padding: 40px 24px; text-align: center; }
+    .footer-logo { width: 44px; height: 44px; border-radius: 12px; background: white; padding: 5px; margin: 0 auto 14px; display: block; object-fit: contain; }
+    .footer-t { font-size: 14px; font-weight: 700; color: white; margin-bottom: 6px; }
+    .footer-s { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.6; }
+
+    .sp { height: 32px; }
+    .sp-sm { height: 16px; }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     ОБЛОЖКА
+════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="logo-wrap">
+      <img src="Logo.png" alt="ОИПП">
+    </div>
+    <div class="cover-fest-badge">✦ AI-First OIPP Guide · 2026</div>
+    <h1 class="cover-title">AI-First<br><span class="cover-title-accent">Руководство</span></h1>
+    <p class="cover-sub">Как внедрить ИИ-агентов<br>в работу команды</p>
+    <p class="cover-org">ОИПП · Институт</p>
+    <div class="cover-line"></div>
+    <div class="cover-chips">
+      <span class="cover-chip">Claude</span>
+      <span class="cover-chip">✈ Telegram</span>
+      <span class="cover-chip">Gemini</span>
+      <span class="cover-chip">ChatGPT</span>
+      <span class="cover-chip">Claude Code</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>листайте</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     СОДЕРЖАНИЕ
+════════════════════════════════════ -->
+<div class="toc">
+  <div class="toc-head">Содержание</div>
+  <a class="toc-item" href="#s1">
+    <div class="toc-n">1</div>
+    <span class="toc-label">Три инструмента</span>
+    <span class="toc-arr">›</span>
+  </a>
+  <a class="toc-item" href="#s2">
+    <div class="toc-n">2</div>
+    <span class="toc-label">Настройка агента — 6 шагов</span>
+    <span class="toc-arr">›</span>
+  </a>
+  <a class="toc-item" href="#s3">
+    <div class="toc-n">3</div>
+    <span class="toc-label">Рабочий флоу с контентом</span>
+    <span class="toc-arr">›</span>
+  </a>
+  <a class="toc-item" href="#s4">
+    <div class="toc-n">4</div>
+    <span class="toc-label">Что умеет агент</span>
+    <span class="toc-arr">›</span>
+  </a>
+  <a class="toc-item" href="#s5">
+    <div class="toc-n">5</div>
+    <span class="toc-label">Типы ботов</span>
+    <span class="toc-arr">›</span>
+  </a>
+  <a class="toc-item" href="#s6">
+    <div class="toc-n">6</div>
+    <span class="toc-label">Ключевые принципы</span>
+    <span class="toc-arr">›</span>
+  </a>
+</div>
+
+<div class="content">
+
+<!-- ════════════════════════════════════
+     ГЛАВА 1: ТРИ ИНСТРУМЕНТА
+════════════════════════════════════ -->
+<div id="s1">
+  <div class="sec-head">
+    <div class="sec-num">Глава 01</div>
+    <h2 class="sec-title">Три инструмента —<br>три разные роли</h2>
+    <p class="sec-desc">Вся система строится на трёх продуктах. Главное — не путать их между собой: у каждого своя зона ответственности.</p>
+  </div>
+
+  <!-- Claude Cowork -->
+  <div class="tool-card">
+    <div class="tool-head">
+      <div class="tool-ic" style="background:#FEF3ED;">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="#D97757"/>
+          <text x="20" y="27" text-anchor="middle" font-size="22" font-weight="900" fill="white" font-family="-apple-system,sans-serif">C</text>
+        </svg>
+      </div>
+      <div>
+        <div class="tool-name">Claude Cowork</div>
+        <div class="tool-sub">Браузер · Анализ · Планирование</div>
+      </div>
+    </div>
+    <div class="tool-body">
+      <p class="tool-desc">Основная рабочая среда. Здесь думаем, исследуем, создаём документы и анализируем контент.</p>
+      <ul class="feat-list">
+        <li>Глубокий ресёрч на основе научных источников</li>
+        <li>Анализирует загруженные файлы: переписки, транскрипты, архивы</li>
+        <li>Работает в браузере вместо человека: почта, формы, сайты</li>
+        <li>Создаёт PDF-документы с оформлением и логотипом</li>
+        <li>Строит «мозг» агента перед его запуском</li>
+        <li>Папки Projects — каждый файл читается перед каждым ответом</li>
+      </ul>
+      <div class="note">
+        <strong>Лучшая модель:</strong> Opus 4.7 — самая мощная. Выбрать в настройках чата.
+      </div>
+    </div>
+  </div>
+
+  <!-- Claude Code -->
+  <div class="tool-card">
+    <div class="tool-head">
+      <div class="tool-ic" style="background:#F0FDF4;">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="#059669"/>
+          <text x="20" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="white" font-family="monospace">&lt;/&gt;</text>
+        </svg>
+      </div>
+      <div>
+        <div class="tool-name">Claude Code</div>
+        <div class="tool-sub">Сервер · Разработка · Файлы</div>
+      </div>
+    </div>
+    <div class="tool-body">
+      <p class="tool-desc">Отдельное приложение (не браузер). Работает с сервером, файловой системой и приложениями на компьютере.</p>
+      <ul class="feat-list">
+        <li>Подключается к серверу по SSH — делает всё, что нужно</li>
+        <li>Разрабатывает сайты, приложения и ботов без программиста</li>
+        <li>Управляет файлами на компьютере: сортирует, находит, очищает</li>
+        <li>Запускает Telegram Lite и скачивает переписки по команде</li>
+        <li>Устанавливает и настраивает агентов на сервере</li>
+        <li>Подключается к Instagram, ВКонтакте и другим сервисам</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Telegram Agent -->
+  <div class="tool-card">
+    <div class="tool-head">
+      <div class="tool-ic" style="background:#E8F7FF;">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="#2AABEE"/>
+          <path d="M30 10L17 27L13 18L6 21L20 6z" fill="white" opacity="0.9"/>
+          <path d="M13 18l4 9 3-8-7-1z" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tool-name">Агент в Telegram</div>
+        <div class="tool-sub">24/7 · Облачный сервер · Автономно</div>
+      </div>
+    </div>
+    <div class="tool-body">
+      <p class="tool-desc">Бот на удалённом сервере. Работает круглосуточно — даже когда компьютер выключен.</p>
+      <ul class="feat-list">
+        <li>Принимает задачи в любое время суток</li>
+        <li>Понимает голосовые сообщения</li>
+        <li>Выполняет задачи в фоне — написал и закрыл телефон</li>
+        <li>Работает по расписанию (каждое утро в 7:00 и т.д.)</li>
+        <li>Обрабатывает данные из звонков, каналов, кабинетов</li>
+      </ul>
+      <div class="note">
+        <strong>Ключевое отличие:</strong> Claude Code и Cowork требуют включённый компьютер. Агент на сервере — нет.
+      </div>
+    </div>
+  </div>
+
+  <!-- Таблица выбора -->
+  <div style="padding: 8px 20px 10px;">
+    <p style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);">Быстрый выбор инструмента</p>
+  </div>
+  <div class="table">
+    <div class="table-row table-hdr">
+      <div class="table-cell">Задача</div>
+      <div class="table-cell">Инструмент</div>
+    </div>
+    <div class="table-row">
+      <div class="table-cell">Анализ, ресёрч, тексты</div>
+      <div class="table-cell">Claude Cowork</div>
+    </div>
+    <div class="table-row">
+      <div class="table-cell">Сервер, установка, разработка</div>
+      <div class="table-cell">Claude Code</div>
+    </div>
+    <div class="table-row">
+      <div class="table-cell">Задачи 24/7 без компьютера</div>
+      <div class="table-cell">Агент в Telegram</div>
+    </div>
+    <div class="table-row">
+      <div class="table-cell">Расшифровка аудио</div>
+      <div class="table-cell">Gemini</div>
+    </div>
+    <div class="table-row">
+      <div class="table-cell">Скачать архив Telegram</div>
+      <div class="table-cell">Telegram Lite</div>
+    </div>
+  </div>
+
+  <div class="sp"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════
+     ГЛАВА 2: НАСТРОЙКА АГЕНТА
+════════════════════════════════════ -->
+<div id="s2">
+  <div class="sec-head">
+    <div class="sec-num">Глава 02</div>
+    <h2 class="sec-title">Настройка агента —<br>6 шагов</h2>
+    <p class="sec-desc">Полный процесс: от покупки сервера до первого сообщения в Telegram-боте.</p>
+  </div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-c">
+        <div class="step-title">Купить облачный сервер</div>
+        <div class="step-body">
+          Выбрать VPS-хостинг с оплатой российской картой.<br><br>
+          Локация: <strong>Германия или Нидерланды</strong> — не Россия, надёжнее.<br><br>
+          Конфигурация: минимум <strong>4 ядра</strong>. Обязательно включить <strong>публичный IPv4-адрес</strong>.<br><br>
+          Стоимость: ~2 000–5 000 ₽/месяц. Один сервер — все агенты команды.
+        </div>
+        <div class="note">
+          После создания сохранить в заметки: <strong>IPv4-адрес</strong>, логин <code style="background:#E0D9F7;padding:1px 5px;border-radius:4px;font-family:monospace;">root</code>, <strong>пароль</strong> (приходит на email или сбрасывается в личном кабинете сервера).
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-c">
+        <div class="step-title">Создать бота в @BotFather</div>
+        <div class="step-body">
+          Открыть Telegram → найти <strong>@BotFather</strong> → нажать <strong>Start</strong> → <strong>Create a new bot</strong>.<br><br>
+          Придумать имя и юзернейм. Юзернейм обязательно заканчивается на <strong>_bot</strong>.<br><br>
+          BotFather выдаст <strong>токен</strong> — длинная строка. Сохранить — он нужен для подключения.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-c">
+        <div class="step-title">Подключить Claude Code к серверу</div>
+        <div class="step-body">Открыть Claude Code и написать:</div>
+        <div class="cmd">
+          <div class="cmd-lbl">Команда для Claude Code</div>
+          <div class="cmd-txt">Зайди на мой сервер. IP: [ваш IP], логин: root, пароль: [пароль]. Напиши мне, что вход успешный.</div>
+        </div>
+        <div class="note">
+          Трудности с SSH? Написать: «Настрой SSH-ключ и загрузи его куда надо» — сделает сам.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-c">
+        <div class="step-title">Развернуть агента на сервере</div>
+        <div class="step-body">
+          Передать Claude Code токен от BotFather и описание агента: имя, задачи, характер.<br><br>
+          Claude Code сам установит всё необходимое и запустит бота.
+        </div>
+        <div class="note">
+          Если бот не отвечает — перезапустить Claude Code, вернуться в ту же ветку и написать ещё раз. Это нормально при первом запуске.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">5</div>
+      <div class="step-c">
+        <div class="step-title">Включить режим автономности</div>
+        <div class="step-body">
+          В Claude Code: нажать своё имя → <strong>Настройки</strong> → включить второй бегунок (синий) → внизу под полем ввода нажать <strong>Accept Edits</strong> → включить <strong>Bypass Permission</strong>.
+        </div>
+        <div class="note">
+          После этого Claude Code перестаёт постоянно спрашивать разрешение — просто делает.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-n">6</div>
+      <div class="step-c">
+        <div class="step-title">Создать мозг агента (soul.md)</div>
+        <div class="step-body">Файл с личностью агента. Написать боту:</div>
+        <div class="cmd">
+          <div class="cmd-lbl">Что описать в soul.md</div>
+          <div class="cmd-txt">— Как зовут агента<br>— Характер (тёплый / аналитичный / дотошный)<br>— Ключевые задачи<br>— Тайм-зона<br>— Что нельзя делать</div>
+        </div>
+        <div class="note">
+          Soul.md можно менять в любой момент: «Отредактируй свой soul.md. Теперь ты [новая роль]».
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /steps -->
+
+  <div class="warn">
+    <div class="warn-t">⚠️ Личное и рабочее — разные боты</div>
+    <div class="warn-b">
+      Если агент используется и для личных задач, и командой — создать двух разных ботов на одном сервере. Иначе чувствительные личные данные увидят сотрудники.
+    </div>
+  </div>
+
+  <div class="sp"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════
+     ГЛАВА 3: РАБОЧИЙ ФЛОУ
+════════════════════════════════════ -->
+<div id="s3">
+  <div class="sec-head">
+    <div class="sec-num">Глава 03</div>
+    <h2 class="sec-title">Рабочий флоу<br>с контентом</h2>
+    <p class="sec-desc">Как скачивать, расшифровывать и перерабатывать контент. Один эфир = 30 единиц контента.</p>
+  </div>
+
+  <!-- Инструмент: Telegram Lite -->
+  <div style="padding: 0 20px 10px;">
+    <p style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);">Инструмент 1</p>
+  </div>
+  <div class="tool-card" style="border-left: 3px solid #2AABEE;">
+    <div class="tool-head">
+      <div class="tool-ic" style="background:#E8F7FF;">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="#2AABEE"/>
+          <path d="M30 10L17 27L13 18L6 21L20 6z" fill="white" opacity="0.9"/>
+          <path d="M13 18l4 9 3-8-7-1z" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tool-name">Telegram Lite</div>
+        <div class="tool-sub">Скачивание архивов каналов и чатов</div>
+      </div>
+    </div>
+    <div class="tool-body">
+      <ul class="feat-list">
+        <li>Отдельное приложение — не обычный Telegram</li>
+        <li>Экспортирует любой канал или чат в HTML / JSON</li>
+        <li>Голосовые сохраняются в отдельную папку Voice Messages</li>
+        <li>Файлы могут попасть в неочевидное место — Claude Code найдёт</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Инструмент: Gemini -->
+  <div style="padding: 16px 20px 10px;">
+    <p style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);">Инструмент 2</p>
+  </div>
+  <div class="tool-card" style="border-left: 3px solid #4285F4;">
+    <div class="tool-head">
+      <div class="tool-ic" style="background:#EBF1FF;">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="#4285F4"/>
+          <text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="white" font-family="-apple-system,sans-serif">G</text>
+        </svg>
+      </div>
+      <div>
+        <div class="tool-name">Gemini</div>
+        <div class="tool-sub">Расшифровка аудио и голосовых</div>
+      </div>
+    </div>
+    <div class="tool-body">
+      <ul class="feat-list">
+        <li>Лучший инструмент для расшифровки аудиофайлов</li>
+        <li>Команда: «Дословно расшифруй аудио»</li>
+        <li>После — скачать в формате Markdown (.md)</li>
+        <li>Готовый текст передать в Claude для дальнейшей работы</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Пайплайн -->
+  <div style="padding: 24px 20px 10px;">
+    <p style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gray);">Пайплайн: от эфира к контенту</p>
+  </div>
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="pipe-ic">🎙️</div>
+      <div class="pipe-t">Голосовое / Эфир</div>
+      <div class="pipe-d">Любой аудиоконтент: голосовые, эфиры, интервью</div>
+    </div>
+    <div class="pipe-arr">↓</div>
+    <div class="pipe-step">
+      <div class="pipe-ic">
+        <svg width="22" height="22" viewBox="0 0 40 40" fill="none" style="vertical-align:middle;">
+          <rect width="40" height="40" rx="10" fill="#4285F4"/>
+          <text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="white" font-family="-apple-system,sans-serif">G</text>
+        </svg>
+      </div>
+      <div class="pipe-t">Gemini: расшифровка в текст</div>
+      <div class="pipe-d">Дословный транскрипт → сохранить в формате .md</div>
+    </div>
+    <div class="pipe-arr">↓</div>
+    <div class="pipe-step">
+      <div class="pipe-ic">
+        <svg width="22" height="22" viewBox="0 0 40 40" fill="none" style="vertical-align:middle;">
+          <rect width="40" height="40" rx="10" fill="#D97757"/>
+          <text x="20" y="27" text-anchor="middle" font-size="22" font-weight="900" fill="white" font-family="-apple-system,sans-serif">C</text>
+        </svg>
+      </div>
+      <div class="pipe-t">Claude Cowork: анализ и нарезка</div>
+      <div class="pipe-d">Структурировать, найти смыслы, создать единицы контента</div>
+    </div>
+    <div class="pipe-arr">↓</div>
+    <div class="pipe-step">
+      <div class="pipe-ic">📱</div>
+      <div class="pipe-t">Агент: публикация</div>
+      <div class="pipe-d">Reels-сценарий, карусель, пост, рассылка — по расписанию</div>
+    </div>
+  </div>
+
+  <!-- Обучение стилю -->
+  <div class="sec-head" style="padding-top: 28px;">
+    <h3 style="font-size:20px;font-weight:900;color:var(--dark);">Обучение стилю автора</h3>
+    <p class="sec-desc">Как научить агента писать голосом конкретного человека.</p>
+  </div>
+
+  <div class="steps" style="padding-top: 0;">
+    <div class="step">
+      <div class="step-n" style="background:linear-gradient(135deg,#2AABEE,#1D8FC5);">1</div>
+      <div class="step-c">
+        <div class="step-title">Скачать архив канала</div>
+        <div class="step-body">Через Telegram Lite экспортировать весь Telegram-канал или Instagram-архив за нужный период.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:linear-gradient(135deg,#2AABEE,#1D8FC5);">2</div>
+      <div class="step-c">
+        <div class="step-title">Загрузить в Claude Cowork</div>
+        <div class="step-body">Положить файлы в папку Projects. Написать Claude:</div>
+        <div class="cmd">
+          <div class="cmd-lbl">Промт для Cowork</div>
+          <div class="cmd-txt">Прочти мой канал. Выяви стиль письма. Тончайшие маркеры, как я пишу и выражаю мысли. Сделай это группой экспертов. Результат — файл «Стиль [имя]» для обучения агента. Он должен писать, как я.</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n" style="background:linear-gradient(135deg,#2AABEE,#1D8FC5);">3</div>
+      <div class="step-c">
+        <div class="step-title">Загрузить файл стиля агенту</div>
+        <div class="step-body">Скачать результат в <strong>.md</strong> → перетащить в чат с ботом → написать:</div>
+        <div class="cmd">
+          <div class="cmd-lbl">Команда боту</div>
+          <div class="cmd-txt">Прочитай внимательно этот документ. Установи его себе как скилл. Твоя задача — писать контент в моём стиле.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="info-t">💡 Важно</div>
+    <div class="info-b">
+      Файл, созданный в Cowork, <strong>не попадает к агенту автоматически</strong> — нужно скачать в Markdown и передать вручную через чат или Claude Code.
+    </div>
+  </div>
+
+  <div class="sp"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════
+     ГЛАВА 4: ЧТО УМЕЕТ АГЕНТ
+════════════════════════════════════ -->
+<div id="s4">
+  <div class="sec-head">
+    <div class="sec-num">Глава 04</div>
+    <h2 class="sec-title">Что умеет агент</h2>
+    <p class="sec-desc">Конкретные категории задач, которые агент выполняет самостоятельно без вашего участия.</p>
+  </div>
+
+  <div class="task-cat">
+    <div class="task-cat-t">Контент</div>
+    <div class="task-list">
+      <div class="task-item"><span class="task-em">🎙️</span>Получить голосовое → написать пост в стиле автора</div>
+      <div class="task-item"><span class="task-em">🎬</span>Голосовое → сценарий Reels по готовому скиллу</div>
+      <div class="task-item"><span class="task-em">🃏</span>Голосовое → карусель по нужной структуре</div>
+      <div class="task-item"><span class="task-em">📊</span>Анализ архива → предложить темы для контента</div>
+      <div class="task-item"><span class="task-em">📤</span>Самостоятельно выгружать пробные Reels в Instagram</div>
+      <div class="task-item"><span class="task-em">📧</span>Писать рассылки в голосе автора</div>
+    </div>
+  </div>
+
+  <div class="task-cat" style="margin-top:14px;">
+    <div class="task-cat-t">Операционка</div>
+    <div class="task-list">
+      <div class="task-item"><span class="task-em">🌅</span>Каждое утро в 7:00 присылать сводку по задачам или новостям</div>
+      <div class="task-item"><span class="task-em">🎤</span>Напомнить надиктовать дневник → извлечь идеи → сложить в Notion</div>
+      <div class="task-item"><span class="task-em">📋</span>Парсить чаты, Notion, таск-менеджер → брифинг владельцу</div>
+      <div class="task-item"><span class="task-em">📞</span>Подключиться к записи созвонов → вести протоколы</div>
+      <div class="task-item"><span class="task-em">🔔</span>Пинговать команду по дедлайнам</div>
+      <div class="task-item"><span class="task-em">👥</span>Работать в командном чате — отвечать и трекать задачи</div>
+      <div class="task-item"><span class="task-em">📝</span>Делать ТЗ на основе запроса (тексты, инфографика, дизайн)</div>
+    </div>
+  </div>
+
+  <div class="task-cat" style="margin-top:14px;">
+    <div class="task-cat-t">Аналитика</div>
+    <div class="task-list">
+      <div class="task-item"><span class="task-em">📈</span>Ежедневный отчёт: трафик по источникам, конверсии, продажи</div>
+      <div class="task-item"><span class="task-em">🚨</span>Алерт при аномалиях — резкий рост или падение цифр</div>
+      <div class="task-item"><span class="task-em">🔍</span>Анализ конкурентов → структурированные выводы</div>
+      <div class="task-item"><span class="task-em">💬</span>Анализ отзывов и кейсов → очевидные и неочевидные выводы</div>
+      <div class="task-item"><span class="task-em">🏷️</span>Атрибуция по UTM-меткам и источникам трафика</div>
+    </div>
+  </div>
+
+  <div class="task-cat" style="margin-top:14px;">
+    <div class="task-cat-t">По расписанию — без участия человека</div>
+    <div class="task-list">
+      <div class="task-item"><span class="task-em">⏰</span>«Каждое утро в 7:00 присылай сводку новостей по моей теме»</div>
+      <div class="task-item"><span class="task-em">🌙</span>«Каждый вечер в 21:00 напоминай надиктовать дневник»</div>
+      <div class="task-item"><span class="task-em">📅</span>«Каждую пятницу в 18:00 — итоги недели по задачам»</div>
+      <div class="task-item"><span class="task-em">🔄</span>«Каждый день мониторь статусы задач команды»</div>
+    </div>
+  </div>
+
+  <!-- Скиллы -->
+  <div class="sec-head" style="padding-top: 28px;">
+    <h3 style="font-size:20px;font-weight:900;color:var(--dark);">Скиллы агента</h3>
+    <p class="sec-desc">Скилл — это обученная роль внутри агента. Можно добавлять любые и в любом количестве.</p>
+  </div>
+
+  <div class="tags">
+    <span class="tag tag-v">🎬 Скилл Reels</span>
+    <span class="tag tag-b">🃏 Скилл Карусель</span>
+    <span class="tag tag-g">✍️ Скилл Стиль автора</span>
+    <span class="tag tag-o">🔭 Скилл Ресёрч</span>
+    <span class="tag tag-p">📧 Скилл Рассылки</span>
+    <span class="tag tag-b">📊 Скилл Аналитик</span>
+    <span class="tag tag-v">🍽️ Скилл Повар</span>
+    <span class="tag tag-g">⭐ Скилл Астролог</span>
+  </div>
+
+  <div style="padding: 12px 20px 8px;">
+    <p style="font-size:14px;color:var(--gray);line-height:1.6;font-style:italic;">«Изучи всё по теме X. Создай себе навык. Оцени от 0 до 100. Дотяни до 100.»</p>
+  </div>
+
+  <div class="sp"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════
+     ГЛАВА 5: ТИПЫ БОТОВ
+════════════════════════════════════ -->
+<div id="s5">
+  <div class="sec-head">
+    <div class="sec-num">Глава 05</div>
+    <h2 class="sec-title">Типы ботов —<br>где применять</h2>
+    <p class="sec-desc">Семь готовых сценариев для внедрения в работу команды или как самостоятельный продукт.</p>
+  </div>
+
+  <div class="bot-card">
+    <div class="bot-head">
+      <div class="bot-ic" style="background:#EDE9FE;">🎓</div>
+      <div>
+        <div class="bot-name">Бот-куратор</div>
+        <div class="bot-sub">Заменяет живого куратора курса</div>
+      </div>
+    </div>
+    <div class="bot-body">
+      <div class="bot-feat">Отвечает студентам на вопросы 24/7</div>
+      <div class="bot-feat">Обучается на архиве реальных ответов кураторов</div>
+      <div class="bot-feat">Проверяет домашние задания по чек-листам</div>
+      <div class="bot-feat">Преподаватель видит только спорные случаи</div>
+      <div class="bot-feat">Стоимость: ~20$/день на 700 человек</div>
+    </div>
+  </div>
+
+  <div class="bot-card">
+    <div class="bot-head">
+      <div class="bot-ic" style="background:#D1FAE5;">📊</div>
+      <div>
+        <div class="bot-name">Бот-операционный директор</div>
+        <div class="bot-sub">Ведёт операционку в командном чате</div>
+      </div>
+    </div>
+    <div class="bot-body">
+      <div class="bot-feat">Собирает статусы из чатов, Notion, таск-менеджера</div>
+      <div class="bot-feat">Ежедневный брифинг: сделано / горит / блокер</div>
+      <div class="bot-feat">Пингует исполнителей по дедлайнам</div>
+      <div class="bot-feat">Ведёт протоколы созвонов автоматически</div>
+      <div class="bot-feat">Снимает ~80% операционной нагрузки с руководителя</div>
+    </div>
+  </div>
+
+  <div class="bot-card">
+    <div class="bot-head">
+      <div class="bot-ic" style="background:#DBEAFE;">📈</div>
+      <div>
+        <div class="bot-name">Бот-аналитик</div>
+        <div class="bot-sub">Подключается к рекламным кабинетам</div>
+      </div>
+    </div>
+    <div class="bot-body">
+      <div class="bot-feat">Ежедневный отчёт: продажи, трафик, конверсии</div>
+      <div class="bot-feat">Алерт при аномалиях — рост или падение</div>
+      <div class="bot-feat">Атрибуция по UTM-меткам и источникам</div>
+      <div class="bot-feat">Подключение к ВКонтакте, Telegram-каналам, сайту</div>
+    </div>
+  </div>
+
+  <div class="bot-card">
+    <div class="bot-head">
+      <div class="bot-ic" style="background:#FEF3C7;">✍️</div>
+      <div>
+        <div class="bot-name">Бот-контент-менеджер</div>
+        <div class="bot-sub">Персональный, для работы с архивом автора</div>
+      </div>
+    </div>
+    <div class="bot-body">
+      <div class="bot-feat">Голосовое → пост / Reels / карусель в стиле автора</div>
+      <div class="bot-feat">Утром присылает идеи для контента на день</div>
+      <div class="bot-feat">Хранит все идеи и черновики в Notion</div>
+      <div class="bot-feat">Пишет рассылки — в голосе и стиле автора</div>
+    </div>
+  </div>
+
+  <div class="bot-card">
+    <div class="bot-head">
+      <div class="bot-ic" style="background:#FCE7F3;">🎯</div>
+      <div>
+        <div class="bot-name">Бот «Эксперт в кармане»</div>
+        <div class="bot-sub">Продукт или лид-магнит на архиве спикера</div>
+      </div>
+    </div>
+    <div class="bot-body">
+      <div class="bot-feat">Обучен на архиве эфиров и постов эксперта</div>
+      <div class="bot-feat">Пользователь пишет вопрос — отвечает «голосом» эксперта</div>
+      <div class="bot-feat">RAG-поиск по всему архиву знаний</div>
+      <div class="bot-feat">Монетизация: подписка или лид-магнит перед курсом</div>
+    </div>
+  </div>
+
+  <div class="bot-card">
+    <div class="bot-head">
+      <div class="bot-ic" style="background:#E0F2FE;">🤖</div>
+      <div>
+        <div class="bot-name">Бот-симулятор клиента</div>
+        <div class="bot-sub">Уникальная фича для обучающих программ</div>
+      </div>
+    </div>
+    <div class="bot-body">
+      <div class="bot-feat">Симулирует разные типы людей (тревожный, манипулятивный, в горе)</div>
+      <div class="bot-feat">Студент практикуется — бот даёт обратную связь</div>
+      <div class="bot-feat">50+ типов клиентов: в кризисе, в созависимости, в потере</div>
+      <div class="bot-feat">УТП, которого нет у конкурентов в нише</div>
+    </div>
+  </div>
+
+  <div class="bot-card">
+    <div class="bot-head">
+      <div class="bot-ic" style="background:#F3F4F6;">⚡</div>
+      <div>
+        <div class="bot-name">Бот-личный помощник</div>
+        <div class="bot-sub">Многозадачный, для личного использования</div>
+      </div>
+    </div>
+    <div class="bot-body">
+      <div class="bot-feat">Ведёт дневник по голосовым → извлекает паттерны и идеи</div>
+      <div class="bot-feat">Заказывает продукты через подключение к доставкам</div>
+      <div class="bot-feat">Напоминает, планирует, ищет информацию</div>
+      <div class="bot-feat">Управляет почтой и календарём</div>
+    </div>
+  </div>
+
+  <div class="sp"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════
+     ГЛАВА 6: ПРИНЦИПЫ
+════════════════════════════════════ -->
+<div id="s6" class="principles">
+  <div class="pr-sec-num">Глава 06</div>
+  <h2 class="pr-title">Ключевые<br>принципы работы</h2>
+  <p class="pr-desc">Что важно помнить всей команде при работе с ИИ-агентами.</p>
+
+  <div class="pr-item">
+    <div class="pr-n">01</div>
+    <div class="pr-t">Файлы — на компьютере</div>
+    <div class="pr-s">Не только в облаке Claude. Если аккаунт заблокируют — работа не потеряется.</div>
+  </div>
+
+  <div class="pr-item">
+    <div class="pr-n">02</div>
+    <div class="pr-t">Cowork — думать. Code — делать.</div>
+    <div class="pr-s">Не путать инструменты. Каждый делает своё и только своё.</div>
+  </div>
+
+  <div class="pr-item">
+    <div class="pr-n">03</div>
+    <div class="pr-t">Агент при запуске — чистый лист</div>
+    <div class="pr-s">Рассказать, кто он, откуда материал, как писать — и только потом давать задачи.</div>
+  </div>
+
+  <div class="pr-item">
+    <div class="pr-n">04</div>
+    <div class="pr-t">Фактура важнее темы</div>
+    <div class="pr-s">«Напиши о женщинах» — плохо. «Напиши пост на основе этой голосовой» — хорошо.</div>
+  </div>
+
+  <div class="pr-item">
+    <div class="pr-n">05</div>
+    <div class="pr-t">Личное и рабочее — разные боты</div>
+    <div class="pr-s">На одном сервере. Команде — только рабочий агент без личных данных.</div>
+  </div>
+
+  <div class="pr-item">
+    <div class="pr-n">06</div>
+    <div class="pr-t">Агент «тупит» — это нормально</div>
+    <div class="pr-s">Перезапустить, написать снова, объяснить иначе. Упорство решает.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     ФУТЕР
+════════════════════════════════════ -->
+<div class="footer">
+  <img src="Logo.png" alt="ОИПП" class="footer-logo">
+  <div class="footer-t">AI-First OIPP Guide</div>
+  <div class="footer-s">Институт ОИПП · 2026<br>Внутренний документ для команды</div>
+</div>
+
+</div><!-- /content -->
+</body>
+</html>
